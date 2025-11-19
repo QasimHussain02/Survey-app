@@ -1,79 +1,101 @@
-import './App.css';
-import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Switch, Route, Redirect, Link } from "react-router-dom"
-import { Container, Button } from 'react-bootstrap'
+import "./App.css";
+import { useState, useEffect } from "react";
+import {
+  BrowserRouter as Router,
+  Switch,
+  Route,
+  Redirect,
+  Link,
+} from "react-router-dom";
+import { Container, Button } from "react-bootstrap";
 
-import { MyNavbar } from './MyNavbar/MyNavbar'
-import { Home } from './Home/Home'
-import { SurveyForm } from './Surveys/SurveyForm'
-import { SurveyEditor } from './Surveys/SurveyEditor'
-import { Login } from './Login/Login'
-import { Dashboard } from './Dashboard/Dashboard'
-import { Results } from './Surveys/Results'
+import { MyNavbar } from "./MyNavbar/MyNavbar";
+import { Home } from "./Home/Home";
+import { SurveyForm } from "./Surveys/SurveyForm";
+import { SurveyEditor } from "./Surveys/SurveyEditor";
+import { Login } from "./Login/Login";
+import { Dashboard } from "./Dashboard/Dashboard";
+import { Results } from "./Surveys/Results";
 
-import API from './API'
+import API from "./API";
 
 function App() {
-  const [user, setUser] = useState()
-  const [userLogged, setUserLogged] = useState(false)
-  const [isAuthenticating, setIsAuthenticating] = useState(true)
+  const [user, setUser] = useState();
+  const [userLogged, setUserLogged] = useState(false);
+  const [isAuthenticating, setIsAuthenticating] = useState(true);
 
   const checkAuth = async () => {
     try {
-      const fetchedUser = await API.getUserInfo()  // here you have the user info, if already logged in
-      setUserLogged(true)
-      setUser(fetchedUser.username)
+      const fetchedUser = await API.getUserInfo(); // here you have the user info, if already logged in
+      setUserLogged(true);
+      setUser(fetchedUser.username);
     } catch (err) {
-      setUserLogged(false)
-      setUser("")
+      setUserLogged(false);
+      setUser("");
     }
-  }
+  };
 
   useEffect(() => {
-    setIsAuthenticating(true)
-    checkAuth()
-    setIsAuthenticating(false)
-  }, [])
+    setIsAuthenticating(true);
+    checkAuth();
+    setIsAuthenticating(false);
+  }, []);
 
   return (
     <Router>
       <div className="App">
         <Switch>
-          {!isAuthenticating &&
+          {!isAuthenticating && (
             <Route path="/login">
-              {userLogged ?
-                <Redirect to="/dashboard"></Redirect> :
-                <Login setUser={setUser} setUserLogged={setUserLogged}></Login>}
+              {userLogged ? (
+                <Redirect to="/dashboard"></Redirect>
+              ) : (
+                <Login setUser={setUser} setUserLogged={setUserLogged}></Login>
+              )}
             </Route>
-          }
+          )}
           <Route path={["/", "/*"]}>
-            <MyNavbar user={user} setUser={setUser} setUserLogged={setUserLogged}></MyNavbar>
+            <MyNavbar
+              user={user}
+              setUser={setUser}
+              setUserLogged={setUserLogged}
+            ></MyNavbar>
             <Container fluid className="below-nav vheight-100">
               <Switch>
                 <Route exact path={["/", "/home"]}>
-                  {userLogged ? <Redirect to="/dashboard"></Redirect> :
+                  {userLogged ? (
+                    <Redirect to="/dashboard"></Redirect>
+                  ) : (
                     <Home />
-                  }
+                  )}
                 </Route>
                 <Route path="/survey/:id">
-                  {userLogged ? <Redirect to="dashboard"></Redirect> :
+                  {userLogged ? (
+                    <Redirect to="dashboard"></Redirect>
+                  ) : (
                     <SurveyForm />
-                  }
+                  )}
                 </Route>
                 {/* Administrator only area */}
                 <Route path="/dashboard">
                   <Dashboard />
                 </Route>
                 <Route path="/editor">
-                  <SurveyEditor survey={{ title: "New Survey", questions: [] }} />
+                  <SurveyEditor
+                    survey={{ title: "New Survey", questions: [] }}
+                  />
                 </Route>
                 <Route path="/results/:idCS">
-                  <Results questions={[]}/>
+                  <Results questions={[]} />
                 </Route>
                 <Route>
                   <Container className="text-center">
-                    <h2 className="pt-2 pb-2">The page you are looking for cannot be found!</h2>
-                    <Link to="/home"><Button onClick={() => { }}>Go back to Home!</Button></Link>
+                    <h2 className="pt-2 pb-2">
+                      The page you are looking for cannot be found!
+                    </h2>
+                    <Link to="/home">
+                      <Button onClick={() => {}}>Go back to Home!</Button>
+                    </Link>
                   </Container>
                 </Route>
               </Switch>
@@ -82,7 +104,7 @@ function App() {
         </Switch>
       </div>
     </Router>
-  )
+  );
 }
 
-export default App
+export default App;
