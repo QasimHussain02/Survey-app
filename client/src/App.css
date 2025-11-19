@@ -1,0 +1,13 @@
+.vheight-100 {
+  min-height: 100vh;
+}
+
+.below-nav {
+  padding-top: 3rem;
+  padding-left: 0em !important;
+  padding-right: 0em !important;
+}
+
+.bg-lightgray {
+  background-color: #F0F0F0;
+}
